@@ -1,0 +1,29 @@
+# Helper config to seed test order data into Redis
+# This is used to prepare data for the load operation
+# Run this manually or use the helper script
+
+operation: "seed"
+job_id: "test-load-bearer"
+
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+
+# Sample order data to seed
+# In practice, you would run a script to seed this data
+# Example orders:
+# [
+#   {
+#     "customer_id": 101,
+#     "order_date": "2025-10-23T10:00:00Z",
+#     "items": [{"product_id": 1, "quantity": 2}],
+#     "total": 49.99
+#   },
+#   {
+#     "customer_id": 102,
+#     "order_date": "2025-10-23T11:00:00Z",
+#     "items": [{"product_id": 2, "quantity": 1}],
+#     "total": 29.99
+#   }
+# ]

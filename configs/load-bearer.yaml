@@ -1,0 +1,41 @@
+# Load operation using Bearer token authentication
+operation: "load"
+job_id: "test-load-bearer"
+
+base_url: "http://localhost:8080"
+
+auth:
+  type: "bearer"
+  bearer:
+    token: "my-test-bearer-token"
+    header_name: "Authorization"
+    header_prefix: "Bearer"
+
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+
+loader:
+  - name: "create_orders"
+    url: "/api/orders"
+    method: "POST"
+    headers:
+      Content-Type: "application/json"
+
+    source:
+      redis_key: "{{jobId}}:rest:orders"
+      data_path: "$"
+
+    body_template: |
+      {
+        "customer_id": {{customer_id}},
+        "order_date": {{order_date}},
+        "items": {{items}},
+        "total": {{total}}
+      }
+
+    error_tracking:
+      store_errors: true
+      error_key: "{{jobId}}:rest:errors"
+      continue_on_error: true

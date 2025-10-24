@@ -1,0 +1,35 @@
+# Extract operation using Bearer token authentication
+operation: "extract"
+job_id: "test-extract-bearer"
+
+base_url: "http://localhost:8080"
+
+auth:
+  type: "bearer"
+  bearer:
+    token: "my-test-bearer-token"
+    header_name: "Authorization"
+    header_prefix: "Bearer"
+
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+
+extractor:
+  - name: "products"
+    url: "/api/products"
+    method: "GET"
+    headers:
+      Accept: "application/json"
+    query_params:
+      limit: 20
+    pagination:
+      type: "offset"
+      limit_param: "limit"
+      offset_param: "offset"
+      limit: 20
+      max_pages: 2
+    response:
+      data_path: "data"
+      store_key: "{{jobId}}:rest:products"

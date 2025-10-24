@@ -1,0 +1,37 @@
+# Extract operation using OAuth 2.0 authentication
+operation: "extract"
+job_id: "test-extract-oauth"
+
+base_url: "http://localhost:8080"
+
+auth:
+  type: "oauth2"
+  oauth2:
+    client_id: "test-client"
+    client_secret: "test-secret"
+    token_url: "http://localhost:8080/oauth/token"
+    grant_type: "client_credentials"
+    scope: ""
+
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 0
+
+extractor:
+  - name: "users"
+    url: "/api/users"
+    method: "GET"
+    headers:
+      Accept: "application/json"
+    query_params:
+      limit: 10
+    pagination:
+      type: "offset"
+      limit_param: "limit"
+      offset_param: "offset"
+      limit: 10
+      max_pages: 3
+    response:
+      data_path: "data"
+      store_key: "{{jobId}}:rest:users"
